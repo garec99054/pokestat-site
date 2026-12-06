@@ -1,6 +1,6 @@
 # Forward 90-day return model: validation report
 
-Honest verdict: insufficient independent evidence to establish a positive held-out edge. The best model (ensemble) was chosen on 7 selection folds and scores mean rank IC 0.402 (autocorrelation-aware t-stat 4.259, n_eff 1.128) on the 9 held-out evaluation folds. 95% range for that mean IC: -0.798 to 1.000 (mean +/- t(0.975, df = max(n_eff - 1, 1)) x ic_std / sqrt(n_eff)). Positive strength claims require at least 4 effective folds and a headline 95% range entirely above zero. Ablation is a separate attribution check; passing it does not establish the overall edge.
+Honest verdict: insufficient independent evidence to establish a positive held-out edge. The best model (ensemble) was chosen on 7 selection folds and scores mean rank IC 0.397 (autocorrelation-aware t-stat 5.174, n_eff 1.564) on the 10 held-out evaluation folds. 95% range for that mean IC: -0.578 to 1.000 (mean +/- t(0.975, df = max(n_eff - 1, 1)) x ic_std / sqrt(n_eff)). Positive strength claims require at least 4 effective folds and a headline 95% range entirely above zero. Ablation is a separate attribution check; passing it does not establish the overall edge.
 
 Best model chosen on the selection folds: **ensemble**. Signal strength
 verdict: **undetermined** (weak if held-out mean IC < 0.05 or IR < 0.5; strong if
@@ -21,20 +21,20 @@ explicitly.
    `select_training` already implements textbook purged CV: a test month `m` has 3m
    label window [m, m+3], and the `fwd_end <= m` rule drops every training row whose
    label window overlaps the interior of that window. Live audit over the test
-   months: **14417** interior-overlapping training rows are
+   months: **15347** interior-overlapping training rows are
    excluded, **0** are included (structurally zero), and
-   only the **6982** abutting boundary rows (fwd_end == m,
+   only the **7447** abutting boundary rows (fwd_end == m,
    sharing just P_m -- already observed at prediction time, no look-ahead) remain. A
    1-2 month purge gap (embargo) was audited and does NOT reduce held-out IC (it
    slightly rises), i.e. there is no overlap-inflation to correct, so the conservative
-   status quo is retained: held-out eval mean IC is unchanged at 0.402.
+   status quo is retained: held-out eval mean IC is unchanged at 0.397.
 
 2. **Verdict made noise-aware (framing change).** The static-effect vs strong call
    is not hung on the held-out ablated-eval IC crossing the hard
    0.05 floor exactly. That IC is
-   0.323 +/- 0.050 (1 SE,
+   0.311 +/- 0.044 (1 SE,
    autocorrelation-aware ic_std / sqrt(n_eff) with n_eff
-   1.787 of 9 folds);
+   2.758 of 10 folds);
    it clears the 0.05 floor by more than one SE, but the overall edge remains undetermined under the headline evidence gate. A within-one-SE
    crossing is reported as 'static-effect (undetermined)' rather than tipped to
    'strong'. Current verdict: **undetermined**.
@@ -48,7 +48,7 @@ explicitly.
    spread, precision/recall, and its selection rank) EXACTLY unchanged and only
    corrects the return-scale outputs. The ensemble's new return-scale band appears in
    the interval table below. This did NOT change which model was chosen, its headline
-   eval IC (0.402), or any Spearman-rank number.
+   eval IC (0.397), or any Spearman-rank number.
 
 4. **Modeled universe expanded to the SWSH era (published-number change; verdict can
    move).** The prior universe was 278 cards (SV + ME only), on which the verdict was
@@ -62,7 +62,7 @@ explicitly.
    either way, and this run's verdict is **undetermined** (the Signal attribution
    section shows whether the ablated signal now survives).
 
-5. **Candidate roster expanded (no change of winner).** Four candidates were added to the roster (4 -> 8): a Spearman-target linear model (rank_linear), a robust Huber regressor (huber), partial least squares (pls) and a shallow random forest (rf). They are registered in the same MODEL_FITTERS table as the originals, so the selection protocol is untouched -- selection on the selection folds, scoring on the disjoint held-out folds -- and only the field it ranks is wider. No hyperparameter of any newcomer was tuned against the evaluation folds. None of them displaced **ensemble**, which still tops the selection folds; the held-out eval IC stays 0.402. Reported as a result in its own right: on this panel the extra model classes buy nothing.
+5. **Candidate roster expanded (no change of winner).** Four candidates were added to the roster (4 -> 8): a Spearman-target linear model (rank_linear), a robust Huber regressor (huber), partial least squares (pls) and a shallow random forest (rf). They are registered in the same MODEL_FITTERS table as the originals, so the selection protocol is untouched -- selection on the selection folds, scoring on the disjoint held-out folds -- and only the field it ranks is wider. No hyperparameter of any newcomer was tuned against the evaluation folds. None of them displaced **ensemble**, which still tops the selection folds; the held-out eval IC stays 0.397. Reported as a result in its own right: on this panel the extra model classes buy nothing.
 
 6. **Within-era / within-rarity breakdown (new diagnostic, no headline change).** The report previously admitted, without measuring it, that the held-out edge might be cross-era contrast (SWSH cards are simply older and priced differently than SV cards) rather than within-era skill. It is now measured on the same held-out folds with the same metric: the pooled edge is reproduced almost entirely by within-era ranking, and the era ordering alone carries nothing distinguishable from zero -- the caveat is answered in the model's favour. Numbers in the breakdown section below; the headline IC, the chosen model and the verdict are unaffected -- this diagnostic only interprets them.
 
@@ -73,16 +73,16 @@ Ablation measures how the numerical IC changes when the static set-age/rarity fe
 
 | diagnostic | mean IC | note |
 | --- | --- | --- |
-| ensemble full features (all folds) | 0.363 | the reported number |
-| ensemble STATIC features ablated (all folds) | 0.294 | 19% of the signal gone |
-| ensemble STATIC features ablated (eval folds) | 0.323 +/- 0.050 (1 SE) | held-out, clears the 0.05 floor by more than 1 SE |
-| univariate set_age_months ranking | 0.331 | one feature, no model |
-| ensemble momentum-only features | 0.124 | some signal on its own (34% of the full-feature IC), well short of the full feature set |
+| ensemble full features (all folds) | 0.362 | the reported number |
+| ensemble STATIC features ablated (all folds) | 0.289 | 20% of the signal gone |
+| ensemble STATIC features ablated (eval folds) | 0.311 +/- 0.044 (1 SE) | held-out, clears the 0.05 floor by more than 1 SE |
+| univariate set_age_months ranking | 0.341 | one feature, no model |
+| ensemble momentum-only features | 0.113 | some signal on its own (31% of the full-feature IC), well short of the full feature set |
 
-The held-out ablated-eval IC is 0.323 with autocorrelation-aware sampling SE 0.050. Its numerical survival of the ablation floor does not establish a positive overall edge: that also requires at least 4 effective headline folds and a 95% range entirely above zero. The verdict remains 'undetermined'.
+The held-out ablated-eval IC is 0.311 with autocorrelation-aware sampling SE 0.044. Its numerical survival of the ablation floor does not establish a positive overall edge: that also requires at least 4 effective headline folds and a 95% range entirely above zero. The verdict remains 'undetermined'.
 
 Ablated features: set_age_months, log_price, lifecycle_drift, is_sir, is_mega_hyper, is_ultra, is_rare_secret, is_rare_rainbow, is_rare_ultra. The winning
-model's pooled out-of-fold predictions correlate 0.458
+model's pooled out-of-fold predictions correlate 0.455
 (Spearman) with set_age_months -- its ranking still correlates substantially with set_age_months -- a large part of the edge remains the set-age ranking.
 Because 345 of 491 cards appear in every
 fold and set_age barely re-ranks month to month (Spearman rank corr between the
@@ -95,10 +95,10 @@ autocorrelation-deflated IR (n_eff) instead.
 
 Candidate models were compared on the first 7 folds
 (selection window) and the winner's performance is reported on the disjoint later
-9 folds (evaluation window). Selection-fold mean IC for
+10 folds (evaluation window). Selection-fold mean IC for
 **ensemble** was 0.277; held-out evaluation-fold mean
-IC was 0.402 (IR 4.259, n_eff
-1.128). The full walk-forward table below shows all models over
+IC was 0.397 (IR 5.174, n_eff
+1.564). The full walk-forward table below shows all models over
 all folds for transparency. Those all-fold numbers mix selection and evaluation;
 they are descriptive, not an independent validation statistic. The later-window
 number is the held-out one under this fixed selection protocol.
@@ -109,17 +109,17 @@ The roster was widened from 4 to 8 candidates and the incumbent **ensemble** sti
 
 | rank | candidate | new? | selection-fold IC | held-out eval IC | held-out IR (n_eff) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **ensemble** |  | 0.277 | 0.402 | 4.259 |
-| 2 | rf | new | 0.275 | 0.360 | 6.198 |
-| 3 | rank_linear | new | 0.273 | 0.366 | 4.321 |
-| 4 | huber | new | 0.272 | 0.375 | 3.518 |
-| 5 | ridge |  | 0.269 | 0.361 | 4.068 |
-| 6 | elasticnet |  | 0.247 | 0.370 | 2.350 |
-| 7 | gbm |  | 0.226 | 0.353 | 10.744 |
-| 8 | pls | new | 0.217 | 0.388 | 2.367 |
+| 1 | **ensemble** |  | 0.277 | 0.397 | 5.174 |
+| 2 | rf | new | 0.275 | 0.362 | 6.947 |
+| 3 | rank_linear | new | 0.273 | 0.364 | 5.582 |
+| 4 | huber | new | 0.272 | 0.373 | 4.457 |
+| 5 | ridge |  | 0.269 | 0.355 | 5.252 |
+| 6 | elasticnet |  | 0.247 | 0.373 | 2.507 |
+| 7 | gbm |  | 0.226 | 0.342 | 7.756 |
+| 8 | pls | new | 0.217 | 0.390 | 2.517 |
 
 
-**Selection multiplicity, stated rather than implied.** Across the 8 scored candidates the rank correlation between the selection-fold IC (which picks) and the held-out eval IC (which is reported) is rho = 0.143. Held-out eval IC across the roster spans 0.353 to 0.402 and held-out IR 2.350 to 10.744, so the reported headline depends on which of 8 candidates the selection folds happened to rank first. On the selection folds themselves the winner's own error bar is +/- 0.172 (autocorrelation-aware), and 7 of the other 7 candidates sit inside it (rf, rank_linear, huber, ridge, elasticnet, gbm, pls) -- i.e. the selection step did not statistically separate them. That is at or below the level this report treats as informative (0.5): across this roster the selection statistic carries little or no information about which candidate will score best held out, so which model wins is closer to a draw among candidates it cannot separate than to a considered pick. Say it plainly: the ablation verdict, the within-era / within-rarity breakdown and the conformal intervals below are all computed on the ONE model this step output, and a different draw from this roster would have moved every one of them somewhere inside the ranges just quoted.
+**Selection multiplicity, stated rather than implied.** Across the 8 scored candidates the rank correlation between the selection-fold IC (which picks) and the held-out eval IC (which is reported) is rho = 0.167. Held-out eval IC across the roster spans 0.342 to 0.397 and held-out IR 2.507 to 7.756, so the reported headline depends on which of 8 candidates the selection folds happened to rank first. On the selection folds themselves the winner's own error bar is +/- 0.172 (autocorrelation-aware), and 7 of the other 7 candidates sit inside it (rf, rank_linear, huber, ridge, elasticnet, gbm, pls) -- i.e. the selection step did not statistically separate them. That is at or below the level this report treats as informative (0.5): across this roster the selection statistic carries little or no information about which candidate will score best held out, so which model wins is closer to a draw among candidates it cannot separate than to a considered pick. Say it plainly: the ablation verdict, the within-era / within-rarity breakdown and the conformal intervals below are all computed on the ONE model this step output, and a different draw from this roster would have moved every one of them somewhere inside the ranges just quoted.
 
 "new" marks the candidates added for this run: a Spearman-target linear model
 (rank_linear), a robust Huber regressor (huber), partial least squares (pls) and
@@ -134,37 +134,37 @@ cross-validation inside the training rows of the fold being fit).
 
 The modeled universe spans three eras (SWSH, SV, ME) whose cards differ in age, price level and lifecycle stage. A pooled cross-sectional IC can therefore be earned two very different ways: by ranking cards correctly INSIDE an era (skill a buyer can act on within one release window), or merely by ranking the eras against each other. This section separates the two for the chosen model (**ensemble**).
 
-**Finding: the held-out edge is WITHIN-era skill, not cross-era contrast.** The era-NEUTRALIZED IC (every card ranked only against same-era cards) is 0.354 +/- 0.013 (n_eff 5.644), against a pooled held-out 0.402 +/- 0.094 (n_eff 1.128); the era-CONTRAST-ONLY IC (all within-era information destroyed) is 0.239 +/- 0.912 (n_eff 1.000). So essentially all of the pooled IC is reproduced when era contrast is removed, and the era ordering on its own carries nothing distinguishable from zero. The report's standing caveat -- that the jump from the 278-card SV+ME universe to the 441-card SWSH+SV+ME one might have bought a mechanical old-era/new-era contrast -- is NOT what happened. Evidence caveat (the 4.0 effective-fold bar this repo applies elsewhere before a cell may claim a direction): contrast-only does not clear the one-SE bar, but on n_eff 1.000 it could not have detected a moderate effect either -- read it as absence of evidence, not evidence of absence.
+**Finding: the held-out edge is WITHIN-era skill, not cross-era contrast.** The era-NEUTRALIZED IC (every card ranked only against same-era cards) is 0.343 +/- 0.020 (n_eff 5.046), against a pooled held-out 0.397 +/- 0.077 (n_eff 1.564); the era-CONTRAST-ONLY IC (all within-era information destroyed) is 0.315 +/- 0.893 (n_eff 1.000). So essentially all of the pooled IC is reproduced when era contrast is removed, and the era ordering on its own carries nothing distinguishable from zero. The report's standing caveat -- that the jump from the 278-card SV+ME universe to the 441-card SWSH+SV+ME one might have bought a mechanical old-era/new-era contrast -- is NOT what happened. Evidence caveat (the 4.0 effective-fold bar this repo applies elsewhere before a cell may claim a direction): contrast-only does not clear the one-SE bar, but on n_eff 1.000 it could not have detected a moderate effect either -- read it as absence of evidence, not evidence of absence.
 
-Taken one era at a time: ME (0.483 +/- 0.069, 8 folds, 55 cards), SV (0.358 +/- 0.016, 9 folds, 247 cards), SWSH (0.317 +/- 0.055, 9 folds, 163 cards). 2 of 3 era slices clear zero by more than one autocorrelation-aware SE on a sufficient effective sample (n_eff >= 4.0) (ME, SV). NOT counted as evidence, though they clear the one-SE bar: SWSH (n_eff 1.578) -- below the 4.0 effective-fold bar this repo applies before a cell may claim a direction (the same MIN_CLAIM_N_EFF the momentum study uses), so the cell rests on roughly one independent draw and is reported as insufficient evidence rather than as corroboration. With the static features ablated, 3 of 3 clear zero on a sufficient effective sample (ME, SV, SWSH).
+Taken one era at a time: ME (0.477 +/- 0.061, 9 folds, 68 cards), SV (0.346 +/- 0.023, 10 folds, 247 cards), SWSH (0.302 +/- 0.066, 10 folds, 163 cards). 2 of 3 era slices clear zero by more than one autocorrelation-aware SE on a sufficient effective sample (n_eff >= 4.0) (ME, SV). NOT counted as evidence, though they clear the one-SE bar: SWSH (n_eff 1.435) -- below the 4.0 effective-fold bar this repo applies before a cell may claim a direction (the same MIN_CLAIM_N_EFF the momentum study uses), so the cell rests on roughly one independent draw and is reported as insufficient evidence rather than as corroboration. With the static features ablated, 3 of 3 clear zero on a sufficient effective sample (ME, SV, SWSH).
 
-Era slices, held-out folds only (9 folds):
+Era slices, held-out folds only (10 folds):
 
 | slice | cards | folds | held-out IC | +/- 1 SE | n_eff | static-ablated IC | ablated +/- 1 SE | one-SE call |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pooled (headline) | 465 | 9 | 0.402 | 0.094 | 1.128 | 0.323 | 0.050 | clears 0 by > 1 SE [THIN: n_eff 1.128 < 4.0, insufficient evidence] |
-| ME | 55 | 8 | 0.483 | 0.069 | 8.000 | 0.433 | 0.057 | clears 0 by > 1 SE |
-| SV | 247 | 9 | 0.358 | 0.016 | 6.804 | 0.269 | 0.028 | clears 0 by > 1 SE |
-| SWSH | 163 | 9 | 0.317 | 0.055 | 1.578 | 0.297 | 0.026 | clears 0 by > 1 SE [THIN: n_eff 1.578 < 4.0, insufficient evidence] |
-| within-era neutralized | 465 | 9 | 0.354 | 0.013 | 5.644 | 0.293 | 0.021 | clears 0 by > 1 SE |
-| between-era contrast only | 465 | 9 | 0.239 | 0.912 | 1.000 | 0.296 | 0.350 | within 1 SE of 0 |
+| pooled (headline) | 478 | 10 | 0.397 | 0.077 | 1.564 | 0.311 | 0.044 | clears 0 by > 1 SE [THIN: n_eff 1.564 < 4.0, insufficient evidence] |
+| ME | 68 | 9 | 0.477 | 0.061 | 9.000 | 0.429 | 0.051 | clears 0 by > 1 SE |
+| SV | 247 | 10 | 0.346 | 0.023 | 5.464 | 0.255 | 0.030 | clears 0 by > 1 SE |
+| SWSH | 163 | 10 | 0.302 | 0.066 | 1.435 | 0.292 | 0.024 | clears 0 by > 1 SE [THIN: n_eff 1.435 < 4.0, insufficient evidence] |
+| within-era neutralized | 478 | 10 | 0.343 | 0.020 | 5.046 | 0.285 | 0.017 | clears 0 by > 1 SE |
+| between-era contrast only | 478 | 10 | 0.315 | 0.893 | 1.000 | 0.331 | 0.297 | within 1 SE of 0 |
 
-By rarity tier the same test says: within-tier skill survives; the tier ordering on its own does not (neutralized 0.366 +/- 0.020, n_eff 6.095; contrast-only 0.403 +/- 0.467, n_eff 1.398). 5 of 6 scored tiers clear zero by more than one SE on a sufficient effective sample (n_eff >= 4.0). NOT counted as evidence, though they clear the one-SE bar: Rare Rainbow (n_eff 1.941) -- below the 4.0 effective-fold bar this repo applies before a cell may claim a direction (the same MIN_CLAIM_N_EFF the momentum study uses), so the tier rests on roughly one independent draw and is reported as insufficient evidence rather than as corroboration. Evidence caveat (the 4.0 effective-fold bar this repo applies elsewhere before a cell may claim a direction): contrast-only does not clear the one-SE bar, but on n_eff 1.398 it could not have detected a moderate effect either -- read it as absence of evidence, not evidence of absence.
+By rarity tier the same test says: within-tier skill survives; the tier ordering on its own does not (neutralized 0.358 +/- 0.027, n_eff 3.864; contrast-only 0.453 +/- 0.455, n_eff 1.428). 5 of 6 scored tiers clear zero by more than one SE on a sufficient effective sample (n_eff >= 4.0). NOT counted as evidence, though they clear the one-SE bar: Rare Rainbow (n_eff 1.590) -- below the 4.0 effective-fold bar this repo applies before a cell may claim a direction (the same MIN_CLAIM_N_EFF the momentum study uses), so the tier rests on roughly one independent draw and is reported as insufficient evidence rather than as corroboration. Evidence caveat (the 4.0 effective-fold bar this repo applies elsewhere before a cell may claim a direction): rarity-neutralized clears the one-SE bar on n_eff 3.864, so that half of the finding rests on roughly one independent draw and is directional, not established; contrast-only does not clear the one-SE bar, but on n_eff 1.428 it could not have detected a moderate effect either -- read it as absence of evidence, not evidence of absence.
 
 Rarity slices, same held-out folds:
 
 | slice | cards | folds | held-out IC | +/- 1 SE | n_eff | static-ablated IC | ablated +/- 1 SE | one-SE call |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pooled (headline) | 465 | 9 | 0.402 | 0.094 | 1.128 | 0.323 | 0.050 | clears 0 by > 1 SE [THIN: n_eff 1.128 < 4.0, insufficient evidence] |
-| Hyper Rare | 33 | 9 | 0.326 | 0.107 | 4.228 | 0.106 | 0.107 | clears 0 by > 1 SE |
-| Mega Hyper Rare | 5 | 0 | n/a | n/a | 0.000 | n/a | n/a | skipped (never >= 8 cards in a fold) |
-| Rare Rainbow | 44 | 9 | 0.337 | 0.125 | 1.941 | 0.404 | 0.123 | clears 0 by > 1 SE [THIN: n_eff 1.941 < 4.0, insufficient evidence] |
-| Rare Secret | 15 | 9 | 0.217 | 0.085 | 9.000 | 0.131 | 0.099 | clears 0 by > 1 SE |
-| Rare Ultra | 104 | 9 | 0.299 | 0.037 | 4.781 | 0.290 | 0.040 | clears 0 by > 1 SE |
-| Special Illustration Rare | 118 | 9 | 0.468 | 0.024 | 9.000 | 0.284 | 0.106 | clears 0 by > 1 SE |
-| Ultra Rare | 146 | 9 | 0.371 | 0.042 | 6.376 | 0.295 | 0.056 | clears 0 by > 1 SE |
-| within-rarity neutralized | 465 | 9 | 0.366 | 0.020 | 6.095 | 0.286 | 0.038 | clears 0 by > 1 SE |
-| between-rarity contrast only | 465 | 9 | 0.403 | 0.467 | 1.398 | 0.456 | 0.185 | within 1 SE of 0 |
+| pooled (headline) | 478 | 10 | 0.397 | 0.077 | 1.564 | 0.311 | 0.044 | clears 0 by > 1 SE [THIN: n_eff 1.564 < 4.0, insufficient evidence] |
+| Hyper Rare | 33 | 10 | 0.340 | 0.103 | 4.185 | 0.104 | 0.096 | clears 0 by > 1 SE |
+| Mega Hyper Rare | 6 | 0 | n/a | n/a | 0.000 | n/a | n/a | skipped (never >= 8 cards in a fold) |
+| Rare Rainbow | 44 | 10 | 0.311 | 0.145 | 1.590 | 0.383 | 0.134 | clears 0 by > 1 SE [THIN: n_eff 1.590 < 4.0, insufficient evidence] |
+| Rare Secret | 15 | 10 | 0.201 | 0.078 | 10.000 | 0.144 | 0.095 | clears 0 by > 1 SE |
+| Rare Ultra | 104 | 10 | 0.289 | 0.031 | 7.129 | 0.283 | 0.033 | clears 0 by > 1 SE |
+| Special Illustration Rare | 122 | 10 | 0.467 | 0.022 | 10.000 | 0.267 | 0.092 | clears 0 by > 1 SE |
+| Ultra Rare | 154 | 10 | 0.358 | 0.048 | 4.902 | 0.278 | 0.063 | clears 0 by > 1 SE |
+| within-rarity neutralized | 478 | 10 | 0.358 | 0.027 | 3.864 | 0.272 | 0.040 | clears 0 by > 1 SE [THIN: n_eff 3.864 < 4.0, insufficient evidence] |
+| between-rarity contrast only | 478 | 10 | 0.453 | 0.455 | 1.428 | 0.462 | 0.166 | within 1 SE of 0 |
 
 Both tables use the SAME held-out evaluation folds, the SAME per-fold Spearman IC,
 and the SAME out-of-fold predictions as the headline, so every number is directly
@@ -198,20 +198,20 @@ DETERMINISTICALLY as the era with the LOWEST held-out IC for the chosen model
 (**ensemble**) -- not "the one that looks wrong" -- and it is reported whatever
 the answer turns out to be.
 
-This run's weakest era slice is **SWSH**: held-out IC 0.317
-+/- 0.055 over 9 folds and 163 cards, against a
-static-ablated 0.297.
+This run's weakest era slice is **SWSH**: held-out IC 0.302
++/- 0.066 over 10 folds and 163 cards, against a
+static-ablated 0.292.
 
-**Finding: the SWSH cell IS a real effect.** The permutation test rejects zero (p = 0.000) and 8 of 8 candidates agree on its positive sign (roster median 0.300), so this is a property of the era rather than of the one model the selection step output. Its sign is positive, so this is the weakest slice still carrying real skill, not a defect: smaller than the other eras, not wrong.
+**Finding: the SWSH cell IS a real effect.** The permutation test rejects zero (p = 0.000) and 8 of 8 candidates agree on its positive sign (roster median 0.285), so this is a property of the era rather than of the one model the selection step output. Its sign is positive, so this is the weakest slice still carrying real skill, not a defect: smaller than the other eras, not wrong.
 
 Evidence, all computed on the SAME held-out out-of-fold predictions as the
 headline (nothing is refit, nothing is re-selected):
 
 | test | result | reads as |
 | --- | --- | --- |
-| permutation (20,000 draws of a random CARD-CONSTANT ranking scored through this slice's own folds) | p = 0.000 (two-sided), null SD 0.032 | separated from zero at the 0.05 level |
-| bootstrap over the slice's cards (5,000 resamples) | 95% CI [0.262, 0.367] which excludes zero | sign flips in 0.0% of resamples |
-| cross-candidate control (same folds, same cards, same features) | 8 of 8 candidates share the sign; median 0.300 | the roster broadly agrees |
+| permutation (20,000 draws of a random CARD-CONSTANT ranking scored through this slice's own folds) | p = 0.000 (two-sided), null SD 0.029 | separated from zero at the 0.05 level |
+| bootstrap over the slice's cards (5,000 resamples) | 95% CI [0.251, 0.349] which excludes zero | sign flips in 0.0% of resamples |
+| cross-candidate control (same folds, same cards, same features) | 8 of 8 candidates share the sign; median 0.285 | the roster broadly agrees |
 
 Why the permutation null is a CARD-CONSTANT ranking rather than a per-fold
 shuffle: the model's within-slice ordering barely changes month to month, so the
@@ -219,20 +219,20 @@ honest question is "how often does an ARBITRARY FIXED ranking of these same card
 score this well or this badly through these same overlapping folds?". Shuffling
 each fold independently would answer a different, easier question -- it destroys
 the fold overlap that the n_eff deflation exists to acknowledge, and returns a
-tighter null than the estimator deserves. Removing the static features does not change the picture inside this slice (ablated IC 0.297 vs full 0.317).
+tighter null than the estimator deserves. Removing the static features does not change the picture inside this slice (ablated IC 0.292 vs full 0.302).
 
 Per-candidate IC on this slice:
 
 | candidate | held-out IC inside SWSH |
 | --- | --- |
-| pls | 0.328 |
-| gbm | 0.322 |
-| ensemble | 0.317 |
-| rf | 0.303 |
-| huber | 0.298 |
-| rank_linear | 0.281 |
-| ridge | 0.279 |
-| elasticnet | 0.267 |
+| pls | 0.321 |
+| gbm | 0.307 |
+| ensemble | 0.302 |
+| huber | 0.287 |
+| rf | 0.283 |
+| rank_linear | 0.271 |
+| ridge | 0.267 |
+| elasticnet | 0.261 |
 
 
 ## Recovered listing-book features (previously discarded tcgcsv fields)
@@ -242,7 +242,7 @@ tcgcsv returns five price points for every product -- `lowPrice`, `midPrice`,
 `marketPrice` and throw the other four away at aggregation time. They describe the
 SHAPE of the listing book around the traded price (width, where trades clear inside
 it, ask-side overhang, dealer inventory), which is a liquidity / thinness /
-dealer-pressure proxy. Across 33 monthly snapshots of `price_history`, the extra points are populated at: low 100%, mid 100%, high 100%, direct_low 52%. They are present for EVERY historical date, not just the present-day one, which is what makes them usable as training features at all.
+dealer-pressure proxy. Across 34 monthly snapshots of `price_history`, the extra points are populated at: low 100%, mid 100%, high 100%, direct_low 51%. They are present for EVERY historical date, not just the present-day one, which is what makes them usable as training features at all.
 
 Six scale-free features are derived from them, all normalised by `market` and all
 read from the date-T snapshot (and the T-3m snapshot for the two deltas), so they
@@ -255,12 +255,12 @@ carriers); the ablation table above is unaffected by their classification.
 
 | arm | features | winner | selection IC | held-out eval IC | held-out IR | static-ablated eval IC |
 | --- | --- | --- | --- | --- | --- | --- |
-| before (market only) | 12 numeric + 9 ind. | rf | 0.273 | 0.326 +/- 0.164 | 1.985 | 0.228 |
-| after (+ listing book) | 18 numeric + 10 ind. | ensemble | 0.277 | 0.402 +/- 0.094 | 4.259 | 0.323 |
+| before (market only) | 12 numeric + 9 ind. | rf | 0.273 | 0.330 +/- 0.156 | 2.124 | 0.222 |
+| after (+ listing book) | 18 numeric + 10 ind. | ensemble | 0.277 | 0.397 +/- 0.077 | 5.174 | 0.311 |
 
-Held-out mean rank IC moves 0.326 -> 0.402
-(+0.076); the static-ablated held-out IC moves
-0.228 -> 0.323 (+0.095).
+Held-out mean rank IC moves 0.330 -> 0.397
+(+0.066); the static-ablated held-out IC moves
+0.222 -> 0.311 (+0.089).
 Both arms use the SAME panel, the SAME folds, the SAME selection/evaluation split
 and the SAME metric -- only the feature list differs. The selection folds chose **rf** without the new features and **ensemble** with them, so part of the difference is a change of learner, not only of features. Reported as it fell out.
 
@@ -268,7 +268,7 @@ The held-out error bars above are the autocorrelation-aware `ic_std / sqrt(n_eff
 used everywhere else in this report, NOT `ic_std / sqrt(folds)`. That matters here
 specifically: the two arms' fold-IC series have different autocorrelation, so the
 naive bar would tighten one side of this comparison more than the other.
-State it plainly: the move (+0.076) is SMALLER than the 'before' arm's own one-SE band (0.164). On these error bars a reader cannot conclude that the improvement clears sampling noise, and no joint significance test of the two arms is claimed anywhere in this section. The 'after' arm's bar is tighter (0.094) only because its fold-IC series is less autocorrelated, not because it has more data.
+State it plainly: the move (+0.066) is SMALLER than the 'before' arm's own one-SE band (0.156). On these error bars a reader cannot conclude that the improvement clears sampling noise, and no joint significance test of the two arms is claimed anywhere in this section. The 'after' arm's bar is tighter (0.077) only because its fold-IC series is less autocorrelated, not because it has more data.
 
 ### Where the gain comes from, and what it really is
 
@@ -281,16 +281,16 @@ else in this report, NOT `ic_std / sqrt(folds)`.
 
 | feature | selection-fold IC | held-out IC | +/- 1 SE |
 | --- | --- | --- | --- |
-| mid_skew | 0.181 | 0.176 | 0.061 |
-| d_market_pos_3m | -0.117 | -0.112 | 0.032 |
-| direct_discount | 0.040 | 0.074 | 0.105 |
-| market_pos | -0.124 | 0.071 | 0.100 |
-| rel_spread | 0.055 | -0.062 | 0.155 |
-| d_rel_spread_3m | 0.003 | 0.033 | 0.035 |
+| mid_skew | 0.181 | 0.154 | 0.064 |
+| d_market_pos_3m | -0.117 | -0.105 | 0.029 |
+| direct_discount | 0.040 | 0.092 | 0.112 |
+| market_pos | -0.124 | 0.088 | 0.109 |
+| rel_spread | 0.055 | -0.062 | 0.139 |
+| d_rel_spread_3m | 0.003 | 0.020 | 0.034 |
 
-The gain is CONCENTRATED, not spread across the six new features: adding `mid_skew` alone to the pre-spread feature set already reaches held-out 0.400, against 0.326 without it and 0.402 with all six. The other five contribute the remainder. How `mid_skew` was picked, stated so the number can be read correctly: it is the largest-magnitude univariate IC on the SELECTION folds (0.181), which are disjoint from the held-out folds every number quoted in this paragraph comes from. The pick therefore does not peek at the evaluation data, and the 0.400 is a held-out score for a pre-registered choice rather than the best of six post-hoc looks. Both columns are in the table above so the multiple-comparison context is visible either way.
+The gain is CONCENTRATED, not spread across the six new features: adding `mid_skew` alone to the pre-spread feature set already reaches held-out 0.397, against 0.330 without it and 0.397 with all six. The other five contribute the remainder. How `mid_skew` was picked, stated so the number can be read correctly: it is the largest-magnitude univariate IC on the SELECTION folds (0.181), which are disjoint from the held-out folds every number quoted in this paragraph comes from. The pick therefore does not peek at the evaluation data, and the 0.397 is a held-out score for a pre-registered choice rather than the best of six post-hoc looks. Both columns are in the table above so the multiple-comparison context is visible either way.
 
-The univariate IC of `mid_skew` DECAYS monotonically-ish as the horizon lengthens (1m 0.284, 2m 0.244, 3m 0.176, 6m 0.030). That is the signature of a mechanical catch-up, not of demand forecasting: TCGplayer's `market` is a trailing transaction-weighted average, while `mid` is the CURRENT listing midpoint, so `mid` carries fresher information than `market` at the same instant. A large part of this feature's edge is therefore the stale average converging on a book that was already visible at T. It is leakage-free as-of-T signal, but substantially a measurement-lag artifact of how the price series is constructed rather than a forecast of future demand. A buyer paying live listing prices would capture less of it than the IC suggests.
+The univariate IC of `mid_skew` DECAYS monotonically-ish as the horizon lengthens (1m 0.261, 2m 0.217, 3m 0.154, 6m 0.013). That is the signature of a mechanical catch-up, not of demand forecasting: TCGplayer's `market` is a trailing transaction-weighted average, while `mid` is the CURRENT listing midpoint, so `mid` carries fresher information than `market` at the same instant. A large part of this feature's edge is therefore the stale average converging on a book that was already visible at T. It is leakage-free as-of-T signal, but substantially a measurement-lag artifact of how the price series is constructed rather than a forecast of future demand. A buyer paying live listing prices would capture less of it than the IC suggests.
 
 This is disclosed rather than buried because it changes how the improvement should
 be read: the recovered fields are legitimate, leakage-free, as-of-T data from an
@@ -301,7 +301,7 @@ price series rather than predicting the market.
 
 ## Walk-forward metrics (all models and baselines)
 
-Expanding-window, 18 monthly test folds. For each fold, training
+Expanding-window, 19 monthly test folds. For each fold, training
 uses only rows whose 3m forward window ends on or before the test month (no
 overlap). IC is the per-fold Spearman rank correlation between the predicted
 market-relative return and the realized market-relative return. "IC autocorr" is
@@ -323,17 +323,17 @@ for transparency; the chosen model's honest number is the held-out one above.
 
 | model | mean IC | IC std | IC autocorr | eff folds | IC IR (n_eff) | quintile spread | up prec | up rec | down prec | down rec | folds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ridge | 0.337 | 0.131 | 0.636 | 4.006 | 5.157 | 18.4% | 32.1% | 18.4% | 34.0% | 26.1% | 18 |
-| elasticnet | 0.330 | 0.155 | 0.681 | 3.420 | 3.923 | 16.8% | 29.5% | 16.9% | 33.5% | 25.7% | 18 |
-| gbm | 0.316 | 0.131 | 0.773 | 2.301 | 3.655 | 17.4% | 33.3% | 19.1% | 33.8% | 25.9% | 18 |
-| ensemble | 0.363 | 0.145 | 0.745 | 2.635 | 4.056 | 19.5% | 31.6% | 18.1% | 34.7% | 26.6% | 18 |
-| rank_linear | 0.343 | 0.128 | 0.602 | 4.479 | 5.664 | 18.4% | 34.0% | 19.5% | 34.6% | 26.5% | 18 |
-| huber | 0.349 | 0.141 | 0.661 | 3.669 | 4.723 | 18.3% | 32.4% | 18.5% | 34.3% | 26.3% | 18 |
-| pls | 0.332 | 0.161 | 0.656 | 3.742 | 3.997 | 16.8% | 29.7% | 17.0% | 34.0% | 26.1% | 18 |
-| rf | 0.337 | 0.110 | 0.531 | 5.509 | 7.206 | 17.9% | 28.6% | 16.4% | 37.0% | 28.3% | 18 |
-| zero | 0.000 | 0.000 | 0.000 | 18.000 | n/a | 10.0% | 16.7% | 9.6% | 26.0% | 19.9% | 18 |
-| momentum | -0.050 | 0.113 | 0.377 | 8.151 | -1.256 | -2.5% | 11.9% | 6.8% | 20.3% | 15.5% | 18 |
-| reversion | 0.184 | 0.218 | 0.734 | 2.761 | 1.404 | 8.1% | 21.4% | 12.3% | 17.2% | 13.2% | 18 |
+| ridge | 0.335 | 0.128 | 0.618 | 4.485 | 5.554 | 18.3% | 30.3% | 18.3% | 35.6% | 24.7% | 19 |
+| elasticnet | 0.333 | 0.152 | 0.680 | 3.613 | 4.172 | 17.1% | 27.8% | 16.8% | 34.8% | 24.1% | 19 |
+| gbm | 0.312 | 0.128 | 0.772 | 2.439 | 3.788 | 17.3% | 31.6% | 19.1% | 35.8% | 24.8% | 19 |
+| ensemble | 0.362 | 0.141 | 0.735 | 2.902 | 4.371 | 19.5% | 29.8% | 18.0% | 36.5% | 25.3% | 19 |
+| rank_linear | 0.343 | 0.125 | 0.590 | 4.899 | 6.089 | 18.5% | 32.1% | 19.4% | 36.4% | 25.3% | 19 |
+| huber | 0.349 | 0.137 | 0.649 | 4.048 | 5.107 | 18.4% | 30.6% | 18.5% | 36.1% | 25.1% | 19 |
+| pls | 0.336 | 0.157 | 0.658 | 3.917 | 4.230 | 17.0% | 28.2% | 17.0% | 35.4% | 24.6% | 19 |
+| rf | 0.340 | 0.107 | 0.537 | 5.732 | 7.579 | 18.2% | 27.2% | 16.4% | 39.4% | 27.4% | 19 |
+| zero | 0.000 | 0.000 | 0.000 | 19.000 | n/a | 10.8% | 15.8% | 9.6% | 28.6% | 19.9% | 19 |
+| momentum | -0.030 | 0.138 | 0.593 | 4.856 | -0.482 | -1.5% | 11.3% | 6.8% | 22.8% | 15.9% | 19 |
+| reversion | 0.196 | 0.218 | 0.756 | 2.642 | 1.461 | 8.7% | 20.3% | 12.2% | 19.3% | 13.4% | 19 |
 
 Baselines that must be beaten to claim signal: zero prediction, momentum-only
 (mom_3m as the score), reversion-only (negative mispricing residual as the
@@ -351,11 +351,11 @@ their empirical [10th, 90th] quantiles are recentred on each card's point
 prediction (pred_lo90, pred_hi90 in forward_outlook.csv). The quantiles are taken **within each rarity tier**, so band width varies
 by card.
 
-The chosen model (**ensemble**) calibrates on 3999 eval-fold
+The chosen model (**ensemble**) calibrates on 4477 eval-fold
 residuals. 5 of 7 rarity tiers cleared the
 200-residual minimum and carry their own band; the rest borrow the
-pooled band [-0.182, 0.201] (width 0.383) and are
-marked as borrowed in the table below. Self-calibrated tier widths range from 0.281 to 0.451 (1.6x)
+pooled band [-0.193, 0.201] (width 0.394) and are
+marked as borrowed in the table below. Self-calibrated tier widths range from 0.288 to 0.450 (1.6x)
 -- the spread a single global band used to average away.
 
 **Why a minimum-n fallback, and why 200.** The realized coverage of
@@ -372,10 +372,10 @@ floor is far lower and is discussed under the guarantee limit below.
 it.** For each held-out fold the bands are recalibrated on STRICTLY PRIOR folds
 whose forward outcomes are observable by its prediction date, and the fold's
 realized returns are then scored against them -- the sequence
-a user actually experiences. Over 9 scored folds and
-3999 card-months, realized coverage is
-**81.4%** against a 80.0%
-nominal target, at a mean band width of 0.439.
+a user actually experiences. Over 10 scored folds and
+4477 card-months, realized coverage is
+**81.0%** against a 80.0%
+nominal target, at a mean band width of 0.437.
 
 The previous published number was **not a measurement at all**. It took the
 empirical 10th and 90th percentiles of a residual sample and then asked what
@@ -390,9 +390,9 @@ Demonstrated rather than asserted -- the same folds, three predictors:
 
 | predictor | in-sample check | honest coverage | honest band width |
 | --- | --- | --- | --- |
-| the selected model | 80.1% | 81.4% | 0.439 |
-| N(0, 1) noise | 79.8% | 80.2% | 2.594 |
-| constant zero | 79.9% | 81.1% | 0.450 |
+| the selected model | 80.1% | 81.0% | 0.437 |
+| N(0, 1) noise | 79.9% | 80.0% | 2.591 |
+| constant zero | 79.8% | 80.9% | 0.449 |
 
 The in-sample column cannot tell the three apart -- that is the tautology. Note what the honest column also does NOT do: it too lands near nominal for noise, because split conformal is valid for ANY predictor. It just needs a band 5.9x wider to get there. **Coverage alone never separates a model from noise; width against a no-model baseline does**, which is why that comparison is published below rather than left implicit.
 
@@ -400,15 +400,15 @@ The in-sample column cannot tell the three apart -- that is the tautology. Note 
 
 | rarity | calibration residuals | own band? | band [q10, q90] | band width | scored rows | realized coverage | nominal |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Hyper Rare | 297 | own | [-0.122, 0.201] | 0.323 | 297 | 80.5% | 80.0% |
-| Mega Hyper Rare | 29 | borrowed (pooled) | [-0.182, 0.201] | 0.383 | 22 | 63.6% | 80.0% |
-| Rare Rainbow | 396 | own | [-0.149, 0.133] | 0.281 | 396 | 75.3% | 80.0% |
-| Rare Secret | 135 | borrowed (pooled) | [-0.182, 0.201] | 0.383 | 135 | 91.1% | 80.0% |
-| Rare Ultra | 936 | own | [-0.147, 0.159] | 0.307 | 936 | 81.8% | 80.0% |
-| Special Illustration Rare | 941 | own | [-0.205, 0.225] | 0.430 | 941 | 80.9% | 80.0% |
-| Ultra Rare | 1265 | own | [-0.209, 0.242] | 0.451 | 1265 | 82.8% | 80.0% |
+| Hyper Rare | 330 | own | [-0.128, 0.205] | 0.332 | 330 | 78.5% | 80.0% |
+| Mega Hyper Rare | 35 | borrowed (pooled) | [-0.193, 0.201] | 0.394 | 28 | 53.6% | 80.0% |
+| Rare Rainbow | 440 | own | [-0.147, 0.141] | 0.288 | 440 | 75.9% | 80.0% |
+| Rare Secret | 150 | borrowed (pooled) | [-0.193, 0.201] | 0.394 | 150 | 90.7% | 80.0% |
+| Rare Ultra | 1040 | own | [-0.142, 0.172] | 0.314 | 1040 | 82.1% | 80.0% |
+| Special Illustration Rare | 1063 | own | [-0.239, 0.207] | 0.446 | 1063 | 78.9% | 80.0% |
+| Ultra Rare | 1419 | own | [-0.212, 0.237] | 0.450 | 1419 | 83.2% | 80.0% |
 
-Across the 5 tiers carrying their own band, realized coverage spans 75.3% to 82.8% -- a 7.5-point spread. Scored on the identical folds with ONE global band instead, the same tiers span 77.5% to 96.7% -- a 19.2-point spread; the per-tier bands are what closed the gap. Tiers still marked borrowed inherit the pooled band and are the ones left visibly off nominal -- disclosed, not fixed.
+Across the 5 tiers carrying their own band, realized coverage spans 75.9% to 83.2% -- a 7.3-point spread. Scored on the identical folds with ONE global band instead, the same tiers span 77.1% to 95.9% -- a 18.8-point spread; the per-tier bands are what closed the gap. Tiers still marked borrowed inherit the pooled band and are the ones left visibly off nominal -- disclosed, not fixed.
 
 The bands are conditioned on rarity only. Coverage along the OTHER slice axis is
 published too, so a residual gap on the axis that was not banded is visible rather
@@ -416,9 +416,9 @@ than assumed away:
 
 | era | scored rows | mean band width | realized coverage | nominal |
 | --- | --- | --- | --- | --- |
-| ME | 309 | 0.489 | 81.2% | 80.0% |
-| SV | 2223 | 0.482 | 81.7% | 80.0% |
-| SWSH | 1467 | 0.363 | 80.9% | 80.0% |
+| ME | 377 | 0.485 | 76.4% | 80.0% |
+| SV | 2470 | 0.479 | 81.5% | 80.0% |
+| SWSH | 1630 | 0.361 | 81.2% | 80.0% |
 
 ### What the modelling is worth, against doing nothing
 
@@ -430,11 +430,11 @@ identical folds:
 
 | construction | uses the model? | mean band width | realized coverage | nominal |
 | --- | --- | --- | --- | --- |
-| naive unconditional (no model, one band) | no | 0.448 | 81.9% | 80.0% |
-| model + one global band (previously shipped) | yes | 0.436 | 84.3% | 80.0% |
-| model + per-rarity bands (**shipped now**) | yes | 0.439 | 81.4% | 80.0% |
+| naive unconditional (no model, one band) | no | 0.447 | 81.3% | 80.0% |
+| model + one global band (previously shipped) | yes | 0.433 | 83.4% | 80.0% |
+| model + per-rarity bands (**shipped now**) | yes | 0.437 | 81.0% | 80.0% |
 
-So the whole modelling apparatus buys **2.1% tighter** intervals (0.439 against 0.448), at 81.4% realized coverage against the baseline's 81.9%, still at or above the 80.0% nominal target -- a width saving, not coverage traded away. That is the entire measurable return on the feature engineering,
+So the whole modelling apparatus buys **2.3% tighter** intervals (0.437 against 0.447), at 81.0% realized coverage against the baseline's 81.3%, still at or above the 80.0% nominal target -- a width saving, not coverage traded away. That is the entire measurable return on the feature engineering,
 the candidate roster and the selection protocol as far as INTERVALS are concerned
 (the ranking metrics elsewhere in this report answer a different question). It is
 published because a reader deciding how much to trust the band deserves to know
@@ -446,17 +446,17 @@ Split conformal's distribution-free coverage guarantee is a statement about
 EXCHANGEABLE calibration draws, and it needs the order statistic of rank
 `ceil((n + 1) * 0.90)` to exist -- i.e. `ceil((n + 1) * 0.90) <= n`.
 
-* On the **3999 residual ROWS**: rank 3600 of 3999 --
+* On the **4477 residual ROWS**: rank 4031 of 4477 --
   holds.
-* On the **9 monthly folds** actually scored: rank
-  9 of 9 --
+* On the **10 monthly folds** actually scored: rank
+  10 of 10 --
   **holds**.
-* On the **~3 non-overlapping label blocks** those folds contain (the 3m
+* On the **~4 non-overlapping label blocks** those folds contain (the 3m
   forward window means consecutive monthly folds share a label): rank
-  4 of 3 --
+  5 of 4 --
   **FAILS**.
 
-The row count is not the sample size. Those 3999 rows are the same few hundred
+The row count is not the sample size. Those 4477 rows are the same few hundred
 cards re-scored month after month on overlapping 3-month labels, so the honest
 effective sample is the single-digit block count. At `hi = 0.90` the condition
 is not satisfiable at all below **9 exchangeable draws**, and
@@ -472,7 +472,7 @@ historical-residual band, not as a promise.
 | --- | --- |
 | in-sample check is not coverage | The `in-sample check` column measures the calibration sample against quantiles taken from that same sample. It returns the nominal level for ANY predictor (noise included) and is published only as an arithmetic self-check. The coverage column is the rolling out-of-calibration measurement. |
 | exchangeability | Split conformal assumes exchangeable residuals. Monthly folds are temporally autocorrelated (the same largely static cross-sectional ranking re-tested each month), so realized forward coverage can drift from nominal -- and under the rolling protocol it visibly does. |
-| effective sample size | The guarantee is computed on 3999 residual ROWS but the folds are only 9 monthly re-tests of an overlapping cross-section with 3-month overlapping labels. See the guarantee-limit section: the finite-sample condition fails at the effective sample size. |
+| effective sample size | The guarantee is computed on 4477 residual ROWS but the folds are only 10 monthly re-tests of an overlapping cross-section with 3-month overlapping labels. See the guarantee-limit section: the finite-sample condition fails at the effective sample size. |
 | conditioning is coarse | Bands are conditioned on rarity tier only -- not on price level, volatility, era, or the card itself. Within a tier every card still receives the same width, so the band remains an average over that tier rather than a card-specific interval. |
 | thin tiers borrow | A tier under the minimum-n threshold is given the pooled band. Its interval is therefore calibrated on a population it is not representative of, which the per-tier coverage table shows directly. |
 | forward drift | Every number here is measured on folds that have already happened. Nothing in the construction protects coverage against a regime the calibration window never contained. |
@@ -481,14 +481,14 @@ historical-residual band, not as a promise.
 
 | model | eval residuals | q10 | q90 | pooled band width | honest coverage | honest width | in-sample check | nominal |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ridge | 3999 | -0.195 | 0.201 | 0.396 | 80.3% | 0.445 | 80.1% | 80.0% |
-| elasticnet | 3999 | -0.186 | 0.202 | 0.389 | 81.2% | 0.443 | 79.9% | 80.0% |
-| gbm | 3999 | -0.199 | 0.187 | 0.386 | 83.8% | 0.455 | 80.0% | 80.0% |
-| ensemble | 3999 | -0.182 | 0.201 | 0.383 | 81.4% | 0.439 | 80.1% | 80.0% |
-| rank_linear | 3999 | -0.259 | 0.269 | 0.529 | 79.9% | 0.572 | 79.9% | 80.0% |
-| huber | 3999 | -0.187 | 0.203 | 0.390 | 80.9% | 0.448 | 80.1% | 80.0% |
-| pls | 3999 | -0.184 | 0.201 | 0.385 | 80.5% | 0.446 | 79.9% | 80.0% |
-| rf | 3999 | -0.191 | 0.195 | 0.386 | 81.7% | 0.439 | 80.2% | 80.0% |
+| ridge | 4477 | -0.204 | 0.198 | 0.402 | 79.9% | 0.443 | 80.1% | 80.0% |
+| elasticnet | 4477 | -0.194 | 0.199 | 0.393 | 80.7% | 0.442 | 79.9% | 80.0% |
+| gbm | 4477 | -0.209 | 0.185 | 0.395 | 83.2% | 0.452 | 79.9% | 80.0% |
+| ensemble | 4477 | -0.193 | 0.201 | 0.394 | 81.0% | 0.437 | 80.1% | 80.0% |
+| rank_linear | 4477 | -0.263 | 0.264 | 0.527 | 80.0% | 0.569 | 79.9% | 80.0% |
+| huber | 4477 | -0.196 | 0.202 | 0.397 | 80.6% | 0.447 | 80.1% | 80.0% |
+| pls | 4477 | -0.191 | 0.196 | 0.387 | 80.3% | 0.444 | 79.9% | 80.0% |
+| rf | 4477 | -0.198 | 0.193 | 0.391 | 81.2% | 0.437 | 80.1% | 80.0% |
 
 ## What drives predictions
 
@@ -500,7 +500,7 @@ they are directly interpretable. The largest-magnitude Ridge coefficients
 indicate which features move the relative-return prediction most across the
 cross-section.
 
-## 2026-11-01 outlook flags
+## 2026-12-01 outlook flags
 
 Flags now use the INTERVAL-AWARE rule: candidate_up requires a positive point
 prediction AND a lower band that clears (roughly) zero (pred_lo90 > -0.02);
@@ -511,37 +511,37 @@ percentile rule is retained in the ``direction_flag_percentile`` column so a
 dashboard can show both; when no conformal band is available the flag falls back
 to that percentile rule.
 
-4 candidate_up and 5 candidate_down (interval-aware rule) out of
-491 modeled cards priced at 2026-11-01.
+4 candidate_up and 6 candidate_down (interval-aware rule) out of
+491 modeled cards priced at 2026-12-01.
 
 Top candidate_up:
-- Vaporeon V (Evolving Skies): predicted +0.159 (80% band [+0.012, +0.318]) [mid_skew +0.12; set_age +0.09; premium_asof +0.08]
-- Glaceon V (Evolving Skies): predicted +0.155 (80% band [+0.008, +0.314]) [set_age +0.09; premium_asof +0.08; log_price -0.04]
-- Umbreon V (Evolving Skies): predicted +0.133 (80% band [-0.014, +0.292]) [premium_asof +0.11; set_age +0.09; log_price -0.09]
-- Wo-Chien ex (Paldean Fates): predicted +0.107 (80% band [-0.015, +0.308]) [mispricing +0.06; mid_skew +0.05; premium_asof -0.05]
+- Espeon V (Evolving Skies): predicted +0.140 (80% band [-0.002, +0.312]) [log_price -0.16; set_age +0.09; premium_asof +0.08]
+- Charizard V (Brilliant Stars): predicted +0.130 (80% band [-0.012, +0.302]) [log_price -0.18; premium_asof +0.09; set_age +0.07]
+- Charizard VSTAR (Brilliant Stars): predicted +0.127 (80% band [-0.020, +0.268]) [log_price -0.09; premium_asof +0.09; set_age +0.07]
+- Leafeon V (Evolving Skies): predicted +0.122 (80% band [-0.020, +0.294]) [log_price -0.14; set_age +0.09; premium_asof +0.08]
 
 Top candidate_down:
-- Mega Floette ex (Chaos Rising): predicted -0.272 (80% band [-0.480, -0.029]) [set_age -0.09; lifecycle -0.08; log_price +0.08]
-- Toxtricity ex (Paradox Rift): predicted -0.267 (80% band [-0.476, -0.024]) [mid_skew -0.13; mom_3m -0.06; vol_6m -0.05]
-- Gourgeist ex (Chaos Rising): predicted -0.248 (80% band [-0.456, -0.005]) [log_price +0.13; vol_6m -0.10; set_age -0.09]
-- Mega Darkrai ex (Pitch Black): predicted -0.229 (80% band [-0.411, -0.028]) [log_price -0.14; mispricing +0.10; set_age -0.10]
-- Mega Greninja ex (Chaos Rising): predicted -0.190 (80% band [-0.372, +0.011]) [log_price -0.13; mispricing +0.10; set_age -0.09]
+- Mega Kangaskhan ex (Mega Evolution): predicted -0.369 (80% band [-0.581, -0.132]) [vol_6m -0.09; mom_3m -0.09; set_age -0.07]
+- Morpeko ex (Pitch Black): predicted -0.256 (80% band [-0.468, -0.018]) [vol_6m -0.12; set_age -0.10; lifecycle -0.09]
+- Mega Zeraora ex (Pitch Black): predicted -0.244 (80% band [-0.456, -0.007]) [set_age -0.10; lifecycle -0.09; log_price +0.04]
+- Mega Zeraora ex (Pitch Black): predicted -0.215 (80% band [-0.454, -0.008]) [set_age -0.10; lifecycle -0.09; log_price -0.06]
+- Mega Darkrai ex (Pitch Black): predicted -0.207 (80% band [-0.400, -0.006]) [log_price -0.14; rarity_MegaHR -0.13; set_age -0.10]
 
 ## Limitations
 
-- The overall edge remains undetermined under the headline evidence gate. Removing the 9 static features (set_age_months, log_price, lifecycle_drift, is_sir, is_mega_hyper, is_ultra, is_rare_secret, is_rare_rainbow, is_rare_ultra) changes all-fold mean IC from 0.363 to 0.294; that attribution comparison does not establish a positive held-out edge.
-- The held-out edge is within-era, not cross-era contrast (era-neutralized IC 0.354 +/- 0.013 vs era-contrast-only 0.239 +/- 0.912), but it is NOT uniform across eras. 3 of 3 scored era slices clear zero by more than one autocorrelation-aware SE. See the within-era breakdown section.
+- The overall edge remains undetermined under the headline evidence gate. Removing the 9 static features (set_age_months, log_price, lifecycle_drift, is_sir, is_mega_hyper, is_ultra, is_rare_secret, is_rare_rainbow, is_rare_ultra) changes all-fold mean IC from 0.362 to 0.289; that attribution comparison does not establish a positive held-out edge.
+- The held-out edge is within-era, not cross-era contrast (era-neutralized IC 0.343 +/- 0.020 vs era-contrast-only 0.315 +/- 0.893), but it is NOT uniform across eras. 3 of 3 scored era slices clear zero by more than one autocorrelation-aware SE. See the within-era breakdown section.
 - Folds are NOT independent. The dominant features barely change relative rank
   month to month (set_age Spearman rank corr between the first and last fold is
   1.000) and 345 of 491 modeled cards appear in
-  every one of the 18 folds, so the folds are near-duplicate re-tests of one
+  every one of the 19 folds, so the folds are near-duplicate re-tests of one
   static ranking. The information ratio therefore uses an effective fold count
   n_eff = n * (1 - rho) / (1 + rho) deflated for the lag-1 IC autocorrelation,
   NOT the naive sqrt(n) (which would materially overstate robustness).
 - Model selection vs reporting are separated: the model is chosen on the first
   7 folds and the headline IC/IR come only from the disjoint held-out folds,
   to avoid selecting a model by argmax IC on the folds whose IC is then reported.
-- Short history: 18 monthly test folds (2025-03 .. 2026-08). IC standard errors
+- Short history: 19 monthly test folds (2025-03 .. 2026-09). IC standard errors
   are wide; the information ratio is a small-sample estimate.
 - Monthly granularity: price_history is month-start snapshots, so momentum,
   volatility, and the 3m target are all coarse. Intramonth moves are invisible.

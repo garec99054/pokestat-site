@@ -3,17 +3,17 @@
 Question: do cards flagged "undervalued" at date T outperform "overvalued"
 and unflagged ("fair") cards over the following ~90 days?
 
-n = 5436 card-date observations across 8 snapshot dates.
+n = 6213 card-date observations across 9 snapshot dates.
 
 ## Pooled result (all snapshot dates combined)
 
 | flag | n | mean_return | median_return |
 | --- | --- | --- | --- |
-| fair | 4693 | 8.6% | 6.7% |
-| overvalued | 337 | 9.4% | 5.6% |
-| undervalued | 406 | 10.2% | 8.2% |
+| fair | 5370 | 6.8% | 5.6% |
+| overvalued | 380 | 8.0% | 4.4% |
+| undervalued | 463 | 8.2% | 7.0% |
 
-**Spread (undervalued mean return minus overvalued mean return): +0.8%**
+**Spread (undervalued mean return minus overvalued mean return): +0.2%**
 
 ## Per-date result
 
@@ -43,6 +43,9 @@ n = 5436 card-date observations across 8 snapshot dates.
 | 2026-06-01 | fair | 649 | 3.9% | 4.7% |
 | 2026-06-01 | overvalued | 46 | 3.1% | 3.9% |
 | 2026-06-01 | undervalued | 56 | 10.0% | 9.4% |
+| 2026-09-01 | fair | 677 | -5.6% | -3.8% |
+| 2026-09-01 | overvalued | 43 | -2.8% | 1.3% |
+| 2026-09-01 | undervalued | 57 | -6.2% | -4.9% |
 
 ## Skipped dates
 
@@ -63,6 +66,7 @@ already cached can be used; a shifted window below is that constraint showing.
 - 2025-12-01: fit on 2025-12-01, forward 2026-03-01
 - 2026-03-01: fit on 2026-03-01, forward 2026-05-30
 - 2026-06-01: fit on 2026-06-01, forward 2026-08-30
+- 2026-09-01: fit on 2026-09-01, forward 2026-11-30
 
 ## Look-ahead limitations (read before trusting these numbers)
 
@@ -71,9 +75,9 @@ already cached can be used; a shifted window below is that constraint showing.
   monthly Wikipedia pageviews, 2024-06..2026-06) ending at the last month before
   that snapshot's own month, log-scaled and percentile-normalized within that snapshot's cohort --
   the same transform `pokestat/features/pageviews.py` applies, just computed
-  as of T instead of reused from 2026. 508 of 5440
+  as of T instead of reused from 2026. 573 of 6217
   (snapshot, dex) appeal evaluations across all non-skipped snapshots
-  (9.3%) had no pageview history in their trailing window (no
+  (9.2%) had no pageview history in their trailing window (no
   Wikipedia article yet, or a gap in the backfill) and fell back to the
   as-of cohort median (neutral 5.5 if no dex had history); no 2026 value is used.
 - **Character premium is now as-of-T (look-ahead removed).** The desirability
@@ -82,7 +86,7 @@ already cached can be used; a shifted window below is that constraint showing.
   `pokestat.features.character_premium.compute_premium_asof` -- the per-dex mean
   price percentile within (rarity, series) peer groups, computed from ONLY the
   same-date (== T) price cross-section, which a trader at T could have computed.
-  0 of 5440 (snapshot, dex) premium
+  0 of 6217 (snapshot, dex) premium
   evaluations across all non-skipped snapshots (0.0%) had
   no as-of-T premium (too few priced peers that month) and fell back to that
   snapshot's own cohort MEDIAN premium -- a same-date quantity, so still
