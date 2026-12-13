@@ -9,9 +9,9 @@ n = 6213 card-date observations across 9 snapshot dates.
 
 | flag | n | mean_return | median_return |
 | --- | --- | --- | --- |
-| fair | 5370 | 6.8% | 5.6% |
+| fair | 5369 | 6.8% | 5.6% |
 | overvalued | 380 | 8.0% | 4.4% |
-| undervalued | 463 | 8.2% | 7.0% |
+| undervalued | 464 | 8.2% | 7.0% |
 
 **Spread (undervalued mean return minus overvalued mean return): +0.2%**
 
@@ -43,9 +43,9 @@ n = 6213 card-date observations across 9 snapshot dates.
 | 2026-06-01 | fair | 649 | 3.9% | 4.7% |
 | 2026-06-01 | overvalued | 46 | 3.1% | 3.9% |
 | 2026-06-01 | undervalued | 56 | 10.0% | 9.4% |
-| 2026-09-01 | fair | 677 | -5.6% | -3.8% |
+| 2026-09-01 | fair | 676 | -5.6% | -3.9% |
 | 2026-09-01 | overvalued | 43 | -2.8% | 1.3% |
-| 2026-09-01 | undervalued | 57 | -6.2% | -4.9% |
+| 2026-09-01 | undervalued | 58 | -6.1% | -4.5% |
 
 ## Skipped dates
 

@@ -215,11 +215,11 @@ but "did ETBs beat the alternative".
 | --- | --- | --- | --- | --- | --- |
 | `booster_box` | 56 | 55.7%/yr | +5.0pp | 0.59 | no |
 | `booster_bundle` | 28 | 55.1%/yr | +5.4pp | 0.66 | no |
-| `singles` | 6,949 | 31.0%/yr | +24.8pp | 2.09 | yes |
+| `singles` | 6,950 | 31.0%/yr | +24.8pp | 2.09 | yes |
 
 **1 of 3 benchmark differences clear the bar** (singles). The singles benchmark
 also deserves a caveat in the other direction: it is an equal-weighted index of
-6,949 cards above a $1 floor, so it is dominated by cheap commons and probably
+6,950 cards above a $1 floor, so it is dominated by cheap commons and probably
 understates what a comparable singles portfolio did.
 
 ### 2.5 Dispersion -- what the average hides
@@ -294,7 +294,7 @@ the recent window:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | trailing 12m | Booster boxes | 31.5%/yr | 16.2%/yr | +13.2pp | -17.0pp | +54.4pp | 0.78 | no detectable difference |
 | trailing 12m | Booster bundles | 31.5%/yr | 43.0%/yr | -8.0pp | -16.4pp | +1.2pp | -1.71 | no detectable difference |
-| trailing 12m | Singles | 31.5%/yr | 42.8%/yr | -7.9pp | -24.3pp | +12.2pp | -0.82 | no detectable difference |
+| trailing 12m | Singles | 31.5%/yr | 42.8%/yr | -7.9pp | -24.3pp | +12.1pp | -0.82 | no detectable difference |
 | full window (33m) | Booster boxes | 63.4%/yr | 55.7%/yr | +5.0pp | -10.6pp | +23.3pp | 0.59 | no detectable difference |
 | full window (33m) | Booster bundles | 63.4%/yr | 55.1%/yr | +5.4pp | -9.8pp | +23.1pp | 0.66 | no detectable difference |
 | full window (33m) | Singles | 63.4%/yr | 31.0%/yr | +24.8pp | +1.4pp | +53.5pp | 2.09 | differs |
@@ -355,10 +355,10 @@ anything else looks at it). Published verbatim so it is checkable:
 
 | rule | catalogue rows | priced products | example |
 | --- | --- | --- | --- |
-| `INCLUDED` | 124 | 113 | Celebrations Elite Trainer Box |
+| `INCLUDED` | 136 | 113 | Celebrations Elite Trainer Box |
 | `NOT_A_BOX` | 115 | 0 | Code Card - Celebrations Elite Trainer Box |
 | `MULTI_UNIT` | 81 | 0 | Celebrations Elite Trainer Box Case |
-| `MIXED_LOT` | 4 | 0 | Ascended Heroes Elite Trainer Box and Pokeball (Sam's Club) |
+| `MIXED_LOT` | 3 | 0 | Ascended Heroes Elite Trainer Box and Pokeball (Sam's Club) |
 | `ETB_PLUS` | 4 | 4 | Pokemon GO Pokemon Center Elite Trainer Box Plus (Exclusive) |
 
 The exclusions that actually cost priced products are the multi-unit SKUs (cases
@@ -744,13 +744,13 @@ over the next H months? It is not "will ETBs go up" -- section 2 measures that.
 
 | horizon (months) | purged folds | mean held-out IC | effective n | t | clears both gates |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 27 | 0.274 | 9.11 | 3.40 | yes |
-| 3 | 23 | 0.003 | 5.39 | 0.02 | no |
-| 6 | 17 | -0.125 | 3.00 | -1.10 | no |
-| 12 | 5 | -0.338 | 1.00 | -1.67 | no |
+| 1 | 27 | 0.274 | 9.24 | 3.42 | yes |
+| 3 | 23 | 0.006 | 5.42 | 0.04 | no |
+| 6 | 17 | -0.123 | 3.00 | -1.07 | no |
+| 12 | 5 | -0.339 | 1.00 | -1.70 | no |
 
 At the pre-registered primary horizon of 6 months the mean held-out rank
-correlation is **-0.125** -- the point estimate is NEGATIVE -- on an effective
+correlation is **-0.123** -- the point estimate is NEGATIVE -- on an effective
 sample of 3.00 against the repo's 4.0 bar. At H = 12 there are only **5** usable
 folds, holding at most 1 non-overlapping one-year windows: a 34-month archive
 cannot test a one-year hold with any power, which is itself a finding about the
@@ -782,19 +782,19 @@ A high skew predicts the market price RISING and the book midpoint FALLING, with
 the gap between them closing. That is two measurements of one price converging,
 not a forecast of value.
 
-**Economics.** The top-quintile portfolio at H = 1 returns 144.6%/yr against the
-basket's 82.9%/yr -- an edge of +61.8pp gross (t = 2.81). Twelve rebalances a
+**Economics.** The top-quintile portfolio at H = 1 returns 146.1%/yr against the
+basket's 82.9%/yr -- an edge of +63.3pp gross (t = 2.86). Twelve rebalances a
 year at the round-trip cost from section 6 is a 85.8pp drag, so the NET edge is
--24.0pp. It loses to doing nothing.
+-22.5pp. It loses to doing nothing.
 
 **The model beats its own best single input only at H = 12.**
 
 | horizon | best single feature | its IC | fitted model IC | which wins |
 | --- | --- | --- | --- | --- |
 | 1 | `mid_skew` | 0.267 | 0.274 | tie |
-| 3 | `mid_skew` | 0.272 | 0.003 | the single feature |
-| 6 | `mid_skew` | 0.281 | -0.125 | the single feature |
-| 12 | `rel_spread` | -0.357 | -0.338 | model |
+| 3 | `mid_skew` | 0.272 | 0.006 | the single feature |
+| 6 | `mid_skew` | 0.281 | -0.123 | the single feature |
+| 12 | `rel_spread` | -0.357 | -0.339 | model |
 
 Everywhere else it ties or loses to that one feature, so the ML layer adds
 little that a one-line feature ranking does not. Full detail, including the

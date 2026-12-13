@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>pokestat: what changed</title>
   <id>https://garec99054.github.io/pokestat-site/changelog.html</id>
-  <updated>2026-12-12T06:33:23Z</updated>
+  <updated>2026-12-13T07:26:39Z</updated>
   <link rel="self" href="https://garec99054.github.io/pokestat-site/feed.xml" />
   <link rel="alternate" href="https://garec99054.github.io/pokestat-site/changelog.html" />
+  <entry>
+    <title>Build 2026-12-13: 7 figures moved, 9 unchanged.</title>
+    <id>https://garec99054.github.io/pokestat-site/changelog.html#b-2026-12-13</id>
+    <updated>2026-12-13T07:26:39Z</updated>
+    <link rel="alternate" href="https://garec99054.github.io/pokestat-site/changelog.html#b-2026-12-13" />
+    <summary>7 figures moved, 9 unchanged.</summary>
+  </entry>
   <entry>
     <title>Build 2026-12-12: 3 figures moved, 13 unchanged.</title>
     <id>https://garec99054.github.io/pokestat-site/changelog.html#b-2026-12-12</id>
@@ -80,13 +87,6 @@
     <id>https://garec99054.github.io/pokestat-site/changelog.html#b-2026-12-02</id>
     <updated>2026-12-02T06:38:18Z</updated>
     <link rel="alternate" href="https://garec99054.github.io/pokestat-site/changelog.html#b-2026-12-02" />
-    <summary>3 figures moved, 13 unchanged.</summary>
-  </entry>
-  <entry>
-    <title>Build 2026-12-01: 3 figures moved, 13 unchanged.</title>
-    <id>https://garec99054.github.io/pokestat-site/changelog.html#b-2026-12-01</id>
-    <updated>2026-12-01T06:43:59Z</updated>
-    <link rel="alternate" href="https://garec99054.github.io/pokestat-site/changelog.html#b-2026-12-01" />
     <summary>3 figures moved, 13 unchanged.</summary>
   </entry>
 </feed>
