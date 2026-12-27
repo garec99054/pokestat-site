@@ -129,7 +129,7 @@ without its construction is unfalsifiable.
 | chained, geometric | full-history only (imposed) | 58 | 74.7%/yr |
 | chained, geometric | every product (headline) | 113 | 63.4%/yr |
 
-Rows 1 and 2 differ **only** by the linking method and they agree to 4.3e-14
+Rows 1 and 2 differ **only** by the linking method and they agree to 2.8e-14
 percentage points, which is zero to machine precision -- on a balanced panel a
 chained Jevons index equals the direct one exactly, and
 `tests/test_etb_index.py` pins that identity. So the 11.2-point drop from row 2
@@ -676,7 +676,7 @@ there too: 93% of vintage products have their market estimate BELOW the cheapest
 live ask (every band's share is in `etb_agevalue_thinness.csv`) and 4 have one
 listing. The obvious explanation -- smaller print runs -- is **unmeasurable
 here**: no print-run figure exists anywhere in this database, and the
-catalogue-breadth proxy comes out at 0.89, pointing AWAY from the scarcity story
+catalogue-breadth proxy comes out at 0.91, pointing AWAY from the scarcity story
 rather than supporting it. That reading is published rather than suppressed, and
 it does not clear the confound: the proxy has no resolution at the 2016-vs-2026
 distance.
